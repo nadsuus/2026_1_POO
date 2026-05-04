@@ -1,340 +1,510 @@
 import json
+import datetime
 
 class Cliente:
-    def __init__(self, id, nome, email, fone):
+    def __init__(self, id: int, nome: str, email: str, fone: str):
         self.id = id
         self.nome = nome
         self.email = email
         self.fone = fone
+        
     def __str__(self):
-        return f"ID: {self.id}, Nome: {self.nome}, Email: {self.email}, Fone: {self.fone}"
+        return f"{self.id} - {self.nome} - {self.email} - {self.fone}"
 
-class ClienteDAO:
-    def __init__(self):
-        self.objetos == []
-    def inserir(self, cliente):
-        self.abrir()
-        self.objetos.append(cliente)
-        self.salvar()
-    def listar(self):
-        self.abrir()
-        return self.objetos
-    def listar_id(self, id):
-        self.abrir()
-        for cliente in self.objetos:
-            if cliente.id == id:
-                return cliente
-        return None
-    def atualizar(self, cliente):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == cliente.id:
-                self.objetos[i] = cliente
-                self.salvar()
-                return True
-        return False
-    def excluir(self, id):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == id:
-                del self.objetos[i]
-                self.salvar()
-                return True
-        return False
-    def abrir(self):
-        try:
-            with open("clientes.json", mode="r") as arquivo:
-                self.objetos = json.load(arquivo)
-        except FileNotFoundError:
-            self.objetos = []
-    def salvar(self):
-        with open("clientes.json", mode="w") as arquivo:
-            json.dump(self.objetos, arquivo, default= vars)
+    # Métodos Get/Set
+    def get_id(self): return self.id
+    def set_id(self, id): self.id = id
+    def get_nome(self): return self.nome
+    def set_nome(self, nome): self.nome = nome
+    def get_email(self): return self.email
+    def set_email(self, email): self.email = email
+    def get_fone(self): return self.fone
+    def set_fone(self, fone): self.fone = fone
 
-class Venda:
-    def __init__ (self, id, data, carrinho, total, idcCiente):
+
+class Categoria:
+    def __init__(self, id: int, descricao: str):
         self.id = id
-        self.data = data
-        self.carrinho = carrinho
-        self.total = total
-        self.idcCiente = idcCiente
-    def __str__(self):
-        return f"ID: {self.id}, Data: {self.data}, Carrinho: {self.carrinho}, Total: {self.total}, ID Cliente: {self.idcCiente}"
+        self.descricao = descricao
 
-class VendaDAO:
-    def __init__(self):
-        self.objetos == []
-    def inserir(self, venda):
-        self.abrir()
-        self.objetos.append(venda)
-        self.salvar()
-    def listar(self):
-        self.abrir()
-        return self.objetos
-    def listar_id(self, id):
-        self.abrir()
-        for venda in self.objetos:
-            if venda.id == id:
-                return venda
-        return None
-    def atualizar(self, venda):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == venda.id:
-                self.objetos[i] = venda
-                self.salvar()
-                return True
-        return False
-    def excluir(self, id):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == id:
-                del self.objetos[i]
-                self.salvar()
-                return True
-        return False
-    def abrir(self):
-        try:
-            with open("vendas.json", mode="r") as arquivo:
-                self.objetos = json.load(arquivo)
-        except FileNotFoundError:
-            self.objetos = []
-    def salvar(self):
-        with open("vendas.json", mode="w") as arquivo:
-            json.dump(self.objetos, arquivo, default= vars)
-
-class VendaItem:
-    def __init__(self, id, qtd, preco, idVenda, idProduto):
-        self.id = id
-        self.qtd = qtd
-        self.preco = preco
-        self.idVenda = idVenda
-        self.idProduto = idProduto
     def __str__(self):
-        return f"ID: {self.id}, Quantidade: {self.qtd}, Preço: {self.preco}, ID Venda: {self.idVenda}, ID Produto: {self.idProduto}"
-    
-class VendaItemDAO:
-    def __init__(self):
-        self.objetos == []
-    def inserir(self, vendaItem):
-        self.abrir()
-        self.objetos.append(vendaItem)
-        self.salvar()
-    def listar(self):
-        self.abrir()
-        return self.objetos
-    def listar_id(self, id):
-        self.abrir()
-        for vendaItem in self.objetos:
-            if vendaItem.id == id:
-                return vendaItem
-        return None
-    def atualizar(self, vendaItem):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == vendaItem.id:
-                self.objetos[i] = vendaItem
-                self.salvar()
-                return True
-        return False
-    def excluir(self, id):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == id:
-                del self.objetos[i]
-                self.salvar()
-                return True
-        return False
-    def abrir(self):
-        try:
-            with open("vendaItens.json", mode="r") as arquivo:
-                self.objetos = json.load(arquivo)
-        except FileNotFoundError:
-            self.objetos = []
-    def salvar(self):
-        with open("vendaItens.json", mode="w") as arquivo:
-            json.dump(self.objetos, arquivo, default= vars)
+        return f"{self.id} - {self.descricao}"
+
+    # Métodos Get/Set
+    def get_id(self): return self.id
+    def set_id(self, id): self.id = id
+    def get_descricao(self): return self.descricao
+    def set_descricao(self, descricao): self.descricao = descricao
+
 
 class Produto:
-    def __init__ (self, id, descricao, preco,estoque, idCategoria):
+    def __init__(self, id: int, descricao: str, preco: float, estoque: int, idCategoria: int = 0):
         self.id = id
         self.descricao = descricao
         self.preco = preco
         self.estoque = estoque
         self.idCategoria = idCategoria
+
     def __str__(self):
-        return f"ID: {self.id}, Descrição: {self.descricao}, Preço: {self.preco}, Estoque: {self.estoque}, ID Categoria: {self.idCategoria}"
-    
-class ProdutoDAO:
+        return f"{self.id} - {self.descricao} - R$ {self.preco:.2f} - Estoque: {self.estoque} - ID Cat: {self.idCategoria}"
+
+    # Métodos Get/Set
+    def get_id(self): return self.id
+    def set_id(self, id): self.id = id
+    def get_descricao(self): return self.descricao
+    def set_descricao(self, descricao): self.descricao = descricao
+    def get_preco(self): return self.preco
+    def set_preco(self, preco): self.preco = preco
+    def get_estoque(self): return self.estoque
+    def set_estoque(self, estoque): self.estoque = estoque
+    def get_idCategoria(self): return self.idCategoria
+    def set_idCategoria(self, idCategoria): self.idCategoria = idCategoria
+
+
+class Venda:
+    def __init__(self, id: int, data: str = "", carrinho: bool = True, total: float = 0.0, idCliente: int = 0):
+        self.id = id
+        self.data = data if data else datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        self.carrinho = carrinho
+        self.total = total
+        self.idCliente = idCliente
+
+    def __str__(self):
+        return f"{self.id} - Data: {self.data} - Carrinho: {self.carrinho} - Total: R$ {self.total:.2f} - Cliente ID: {self.idCliente}"
+
+    def get_id(self): return self.id
+    def set_id(self, id): self.id = id
+    def get_data(self): return self.data
+    def set_data(self, data): self.data = data
+    def get_carrinho(self): return self.carrinho
+    def set_carrinho(self, carrinho): self.carrinho = carrinho
+    def get_total(self): return self.total
+    def set_total(self, total): self.total = total
+    def get_idCliente(self): return self.idCliente
+    def set_idCliente(self, idCliente): self.idCliente = idCliente
+
+
+class VendaItem:
+    def __init__(self, id: int, qtd: int, preco: float, idVenda: int = 0, idProduto: int = 0):
+        self.id = id
+        self.qtd = qtd
+        self.preco = preco
+        self.idVenda = idVenda
+        self.idProduto = idProduto
+
+    def __str__(self):
+        return f"{self.id} - Qtd: {self.qtd} - Preço: R$ {self.preco:.2f} - Venda ID: {self.idVenda} - Produto ID: {self.idProduto}"
+
+    def get_id(self): return self.id
+    def set_id(self, id): self.id = id
+    def get_qtd(self): return self.qtd
+    def set_qtd(self, qtd): self.qtd = qtd
+    def get_preco(self): return self.preco
+    def set_preco(self, preco): self.preco = preco
+    def get_idVenda(self): return self.idVenda
+    def set_idVenda(self, idVenda): self.idVenda = idVenda
+    def get_idProduto(self): return self.idProduto
+    def set_idProduto(self, idProduto): self.idProduto = idProduto
+
+
+# ==========================================
+# (DAO)
+# ==========================================
+
+class ClienteDAO:
     def __init__(self):
-        self.objetos == []
-    def inserir(self, produto):
+        self.objetos = []
+
+    def inserir(self, obj):
         self.abrir()
-        self.objetos.append(produto)
+        if len(self.objetos) == 0: id = 1
+        else: id = (max(self.objetos, key = lambda x : x.id)).id + 1
+        obj.id = id
+        self.objetos.append(obj)
         self.salvar()
+
     def listar(self):
         self.abrir()
+        self.objetos.sort(key = lambda x : x.nome)
         return self.objetos
+
     def listar_id(self, id):
         self.abrir()
-        for produto in self.objetos:
-            if produto.id == id:
-                return produto
-        return None
-    def atualizar(self, produto):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == produto.id:
-                self.objetos[i] = produto
-                self.salvar()
-                return True
-        return False
-    def excluir(self, id):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == id:
-                del self.objetos[i]
-                self.salvar()
-                return True
-        return False
+        for obj in self.objetos:
+            if obj.id == id: return obj
+        return None        
+
+    def atualizar(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.objetos.append(obj)
+            self.salvar()
+
+    def excluir(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.salvar()
+
+    def salvar(self):
+        with open("clientes.json", mode="w") as arquivo:
+            json.dump(self.objetos, arquivo, default = vars)                  
+
     def abrir(self):
+        self.objetos = []
         try:
-            with open("produtos.json", mode="r") as arquivo:
-                self.objetos = json.load(arquivo)
+            with open("clientes.json", mode="r") as arquivo:
+                clientes_json = json.load(arquivo)
+                for obj in clientes_json:
+                    c = Cliente(obj["id"], obj["nome"], obj["email"], obj["fone"])
+                    self.objetos.append(c)        
         except FileNotFoundError:
             self.objetos = []
-    def salvar(self):
-        with open("produtos.json", mode="w") as arquivo:
-            json.dump(self.objetos, arquivo, default= vars)
 
-class Categoria:
-    def __init__(self,id,descricao):
-        self.id = id
-        self.descricao = descricao
-    def __str__(self):
-        return f"ID: {self.id}, Descrição: {self.descricao}"
 
 class CategoriaDAO:
     def __init__(self):
-        self.objetos == []
-    def inserir(self, categoria):
+        self.objetos = []
+
+    def inserir(self, obj):
         self.abrir()
-        self.objetos.append(categoria)
+        if len(self.objetos) == 0: id = 1
+        else: id = (max(self.objetos, key = lambda x : x.id)).id + 1
+        obj.id = id
+        self.objetos.append(obj)
         self.salvar()
+
+    def listar(self):
+        self.abrir()
+        self.objetos.sort(key = lambda x : x.descricao)
+        return self.objetos
+
+    def listar_id(self, id):
+        self.abrir()
+        for obj in self.objetos:
+            if obj.id == id: return obj
+        return None        
+
+    def atualizar(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.objetos.append(obj)
+            self.salvar()
+
+    def excluir(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.salvar()
+
+    def salvar(self):
+        with open("categorias.json", mode="w") as arquivo:
+            json.dump(self.objetos, arquivo, default = vars)                  
+
+    def abrir(self):
+        self.objetos = []
+        try:
+            with open("categorias.json", mode="r") as arquivo:
+                dados_json = json.load(arquivo)
+                for obj in dados_json:
+                    c = Categoria(obj["id"], obj["descricao"])
+                    self.objetos.append(c)        
+        except FileNotFoundError:
+            self.objetos = []
+
+
+class ProdutoDAO:
+    def __init__(self):
+        self.objetos = []
+
+    def inserir(self, obj):
+        self.abrir()
+        if len(self.objetos) == 0: id = 1
+        else: id = (max(self.objetos, key = lambda x : x.id)).id + 1
+        obj.id = id
+        self.objetos.append(obj)
+        self.salvar()
+
+    def listar(self):
+        self.abrir()
+        self.objetos.sort(key = lambda x : x.descricao)
+        return self.objetos
+
+    def listar_id(self, id):
+        self.abrir()
+        for obj in self.objetos:
+            if obj.id == id: return obj
+        return None        
+
+    def atualizar(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.objetos.append(obj)
+            self.salvar()
+
+    def excluir(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.salvar()
+
+    def salvar(self):
+        with open("produtos.json", mode="w") as arquivo:
+            json.dump(self.objetos, arquivo, default = vars)                  
+
+    def abrir(self):
+        self.objetos = []
+        try:
+            with open("produtos.json", mode="r") as arquivo:
+                dados_json = json.load(arquivo)
+                for obj in dados_json:
+                    p = Produto(obj["id"], obj["descricao"], obj["preco"], obj["estoque"], obj.get("idCategoria", 0))
+                    self.objetos.append(p)        
+        except FileNotFoundError:
+            self.objetos = []
+
+
+class VendaDAO:
+    def __init__(self):
+        self.objetos = []
+
+    def inserir(self, obj):
+        self.abrir()
+        if len(self.objetos) == 0: id = 1
+        else: id = (max(self.objetos, key = lambda x : x.id)).id + 1
+        obj.id = id
+        self.objetos.append(obj)
+        self.salvar()
+
     def listar(self):
         self.abrir()
         return self.objetos
+
     def listar_id(self, id):
         self.abrir()
-        for categoria in self.objetos:
-            if categoria.id == id:
-                return categoria
-        return None
-    def atualizar(self, categoria):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == categoria.id:
-                self.objetos[i] = categoria
-                self.salvar()
-                return True
-        return False
-    def excluir(self, id):
-        self.abrir()
-        for i in range(len(self.objetos)):
-            if self.objetos[i].id == id:
-                del self.objetos[i]
-                self.salvar()
-                return True
-        return False
+        for obj in self.objetos:
+            if obj.id == id: return obj
+        return None        
+
+    def atualizar(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.objetos.append(obj)
+            self.salvar()
+
+    def excluir(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.salvar()
+
+    def salvar(self):
+        with open("vendas.json", mode="w") as arquivo:
+            json.dump(self.objetos, arquivo, default = vars)                  
+
     def abrir(self):
+        self.objetos = []
         try:
-            with open("categorias.json", mode="r") as arquivo:
-                self.objetos = json.load(arquivo)
+            with open("vendas.json", mode="r") as arquivo:
+                dados_json = json.load(arquivo)
+                for obj in dados_json:
+                    v = Venda(obj["id"], obj["data"], obj["carrinho"], obj["total"], obj["idCliente"])
+                    self.objetos.append(v)        
         except FileNotFoundError:
             self.objetos = []
-    def salvar(self):
-        with open("categorias.json", mode="w") as arquivo:
-            json.dump(self.objetos, arquivo, default= vars)
 
+
+class VendaItemDAO:
+    def __init__(self):
+        self.objetos = []
+
+    def inserir(self, obj):
+        self.abrir()
+        if len(self.objetos) == 0: id = 1
+        else: id = (max(self.objetos, key = lambda x : x.id)).id + 1
+        obj.id = id
+        self.objetos.append(obj)
+        self.salvar()
+
+    def listar(self):
+        self.abrir()
+        return self.objetos
+
+    def listar_id(self, id):
+        self.abrir()
+        for obj in self.objetos:
+            if obj.id == id: return obj
+        return None        
+
+    def atualizar(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.objetos.append(obj)
+            self.salvar()
+
+    def excluir(self, obj):
+        x = self.listar_id(obj.id)
+        if x != None:
+            self.objetos.remove(x)
+            self.salvar()
+
+    def salvar(self):
+        with open("venda_items.json", mode="w") as arquivo:
+            json.dump(self.objetos, arquivo, default = vars)                  
+
+    def abrir(self):
+        self.objetos = []
+        try:
+            with open("venda_items.json", mode="r") as arquivo:
+                dados_json = json.load(arquivo)
+                for obj in dados_json:
+                    vi = VendaItem(obj["id"], obj["qtd"], obj["preco"], obj["idVenda"], obj["idProduto"])
+                    self.objetos.append(vi)        
+        except FileNotFoundError:
+            self.objetos = []
+
+
+# ==========================================
+# UI
+# ==========================================
 
 class UI:
     @staticmethod
     def main():
-        while True:
-            opcao = UI.menu_principal()
-            if opcao == 1:
-                UI.menu_cliente()
-            elif opcao == 2:
-                UI.menu_produto()
-            elif opcao == 3:
-                UI.menu_categoria()
-            elif opcao == 0:
-                print("Saindo...")
-                break
-          
-    @staticmethod
-    def menu_principal():
-        print("=== MENU PRINCIPAL ===")
-        print("1 - Cliente")
-        print("2 - Produto")
-        print("3 - Categoria")
-        print("0 - Sair")
-        return int(input("Escolha: "))
-        
-    
-    @staticmethod
-    def inserir():
-        print("Cadastro de Cliente")
-        id = int(input("Digite o ID do cliente: "))
-        nome = input("Digite o nome do cliente: ")
-        email = input("Digite o email do cliente: ")
-        fone = input("Digite o telefone do cliente: ")
-        cliente = Cliente(id, nome, email, fone)
-        clienteDAO = ClienteDAO()
-        clienteDAO.inserir(cliente)
+        op = 0
+        while op != 99:
+            op = UI.menu()
+            # Cliente
+            if op == 1: UI.cliente_inserir()
+            if op == 2: UI.cliente_listar()
+            if op == 3: UI.cliente_atualizar()
+            if op == 4: UI.cliente_excluir()
+            # Categoria
+            if op == 5: UI.categoria_inserir()
+            if op == 6: UI.categoria_listar()
+            if op == 7: UI.categoria_atualizar()
+            if op == 8: UI.categoria_excluir()
+            # Produto
+            if op == 9: UI.produto_inserir()
+            if op == 10: UI.produto_listar()
+            if op == 11: UI.produto_atualizar()
+            if op == 12: UI.produto_excluir()
 
     @staticmethod
-    def listar():
-        print("Listagem de Clientes")
-        clienteDAO = ClienteDAO()
-        for cliente in clienteDAO.listar(): print(cliente)
+    def menu():
+        print("\n" + "="*30)
+        print("SISTEMA DE COMÉRCIO ELETRÔNICO")
+        print("="*30)
+        print("[ CLIENTES ]  1-Inserir  2-Listar  3-Atualizar  4-Excluir")
+        print("[CATEGORIAS]  5-Inserir  6-Listar  7-Atualizar  8-Excluir")
+        print("[ PRODUTOS ]  9-Inserir 10-Listar 11-Atualizar 12-Excluir")
+        print("99-Fim")
+        return int(input("Informe uma opção: "))
+
+    # --- CLIENTE ---
     @staticmethod
-    def listar_id():
-        print("Listagem de Cliente por ID")
-        id = int(input("Digite o ID do cliente: "))
-        clienteDAO = ClienteDAO()
-        cliente = clienteDAO.listar_id(id)
-        if cliente: print(cliente)
-        else: print("Cliente não encontrado.")
+    def cliente_inserir():                           
+        print("\n[ Cadastro de Cliente ]")
+        nome = input("Informe o nome: ")
+        email = input("Informe o e-mail: ")
+        fone = input("Informe o fone: ")
+        c = Cliente(0, nome, email, fone)
+        ClienteDAO().inserir(c)
+
     @staticmethod
-    def atualizar():
-        print("Atualização de Cliente")
-        id = int(input("Digite o ID do cliente: "))
-        nome = input("Digite o nome do cliente: ")
-        email = input("Digite o email do cliente: ")
-        fone = input("Digite o telefone do cliente: ")
-        cliente = Cliente(id, nome, email, fone)
-        clienteDAO = ClienteDAO()
-        if clienteDAO.atualizar(cliente):
-            print("Cliente atualizado com sucesso.")
-        else:
-            print("Cliente não encontrado.")
+    def cliente_listar():                            
+        print("\n[ Listagem de Clientes ]")
+        for c in ClienteDAO().listar(): print(c)
+
     @staticmethod
-    def excluir():
-        print("Exclusão de Cliente")
-        id = int(input("Digite o ID do cliente: "))
-        clienteDAO = ClienteDAO()
-        if clienteDAO.excluir(id):
-            print("Cliente excluído com sucesso.")
-        else:
-            print("Cliente não encontrado.")
+    def cliente_atualizar():                         
+        UI.cliente_listar()
+        id = int(input("Qual o id do cliente a ser atualizado: "))
+        nome = input("Informe o novo nome: ")
+        email = input("Informe o novo e-mail: ")
+        fone = input("Informe o novo fone: ")
+        c = Cliente(id, nome, email, fone)
+        ClienteDAO().atualizar(c)
+
     @staticmethod
-    def abrir():
-        print("Abrindo arquivo de clientes...")
-        clienteDAO = ClienteDAO()
-        clienteDAO.abrir()
+    def cliente_excluir():                           
+        UI.cliente_listar()
+        id = int(input("Qual o id do cliente a ser excluído: "))
+        c = Cliente(id, "", "", "")
+        ClienteDAO().excluir(c)
+
+    # --- CATEGORIA ---
     @staticmethod
-    def salvar():
-        print("Salvando arquivo de clientes...")
-        clienteDAO = ClienteDAO()
-        clienteDAO.salvar()
+    def categoria_inserir():
+        print("\n[ Cadastro de Categoria ]")
+        descricao = input("Informe a descrição: ")
+        cat = Categoria(0, descricao)
+        CategoriaDAO().inserir(cat)
+
+    @staticmethod
+    def categoria_listar():
+        print("\n[ Listagem de Categorias ]")
+        for cat in CategoriaDAO().listar(): print(cat)
+
+    @staticmethod
+    def categoria_atualizar():
+        UI.categoria_listar()
+        id = int(input("Qual o id da categoria a ser atualizada: "))
+        descricao = input("Informe a nova descrição: ")
+        cat = Categoria(id, descricao)
+        CategoriaDAO().atualizar(cat)
+
+    @staticmethod
+    def categoria_excluir():
+        UI.categoria_listar()
+        id = int(input("Qual o id da categoria a ser excluída: "))
+        cat = Categoria(id, "")
+        CategoriaDAO().excluir(cat)
+
+    # --- PRODUTO ---
+    @staticmethod
+    def produto_inserir():
+        print("\n[ Cadastro de Produto ]")
+        descricao = input("Informe a descrição do produto: ")
+        preco = float(input("Informe o preço: R$ "))
+        estoque = int(input("Informe o estoque atual: "))
+        
+        UI.categoria_listar()
+        idCategoria = int(input("Informe o ID da categoria do produto: "))
+        
+        prod = Produto(0, descricao, preco, estoque, idCategoria)
+        ProdutoDAO().inserir(prod)
+
+    @staticmethod
+    def produto_listar():
+        print("\n[ Listagem de Produtos ]")
+        for prod in ProdutoDAO().listar(): print(prod)
+
+    @staticmethod
+    def produto_atualizar():
+        UI.produto_listar()
+        id = int(input("Qual o id do produto a ser atualizado: "))
+        descricao = input("Informe a nova descrição: ")
+        preco = float(input("Informe o novo preço: R$ "))
+        estoque = int(input("Informe o novo estoque: "))
+        idCategoria = int(input("Informe o novo ID da Categoria: "))
+        
+        prod = Produto(id, descricao, preco, estoque, idCategoria)
+        ProdutoDAO().atualizar(prod)
+
+    @staticmethod
+    def produto_excluir():
+        UI.produto_listar()
+        id = int(input("Qual o id do produto a ser excluído: "))
+        prod = Produto(id, "", 0.0, 0)
+        ProdutoDAO().excluir(prod)
+
+
+# Inicializa o Sistema
+if __name__ == "__main__":
+    UI.main()
